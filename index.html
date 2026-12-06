@@ -1228,14 +1228,96 @@
 })();
 </script>
 
-  <!-- Student WhatsApp Help Button -->
-  <a href="https://wa.me/27739719189?text=Hello%2C%20I%20need%20help%20with%20my%20studies%20or%20application."
+  <!-- Draggable Student WhatsApp Help Button -->
+  <a id="whatsappFloat"
+     href="https://wa.me/27739719189?text=Hello%2C%20I%20need%20help%20with%20my%20studies%20or%20application."
      target="_blank" rel="noopener noreferrer"
-     aria-label="Chat with student support on WhatsApp"
-     class="fixed bottom-4 right-4 z-[100] inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-3 shadow-xl transition-colors focus:outline-none focus:ring-4 focus:ring-green-300">
+     aria-label="Chat with student support on WhatsApp. Drag to move this button."
+     title="Drag to move"
+     class="fixed bottom-24 right-4 z-[100] inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-3 shadow-xl focus:outline-none focus:ring-4 focus:ring-green-300"
+     style="touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;">
     <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
     <span class="text-sm">Need more help? WhatsApp us</span>
   </a>
+  <script>
+    (function () {
+      const button = document.getElementById("whatsappFloat");
+      if (!button) return;
+      let startX = 0, startY = 0, startLeft = 0, startTop = 0;
+      let dragging = false, moved = false, suppressClick = false;
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      try {
+        const saved = JSON.parse(localStorage.getItem("novaWhatsAppPosition") || "null");
+        if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+          const maxLeft = Math.max(8, window.innerWidth - button.offsetWidth - 8);
+          const maxTop = Math.max(8, window.innerHeight - button.offsetHeight - 8);
+          button.style.left = clamp(saved.left, 8, maxLeft) + "px";
+          button.style.top = clamp(saved.top, 8, maxTop) + "px";
+          button.style.right = "auto";
+          button.style.bottom = "auto";
+        }
+      } catch (error) { /* Use the default position when storage is unavailable. */ }
+
+      button.addEventListener("pointerdown", function (event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        const rect = button.getBoundingClientRect();
+        startX = event.clientX;
+        startY = event.clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+        dragging = true;
+        moved = false;
+        button.style.cursor = "grabbing";
+        button.setPointerCapture(event.pointerId);
+      });
+
+      button.addEventListener("pointermove", function (event) {
+        if (!dragging) return;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+        if (!moved) return;
+        const left = clamp(startLeft + dx, 8, window.innerWidth - button.offsetWidth - 8);
+        const top = clamp(startTop + dy, 8, window.innerHeight - button.offsetHeight - 8);
+        button.style.left = left + "px";
+        button.style.top = top + "px";
+        button.style.right = "auto";
+        button.style.bottom = "auto";
+      });
+
+      function finishDrag() {
+        if (!dragging) return;
+        dragging = false;
+        button.style.cursor = "grab";
+        if (moved) {
+          suppressClick = true;
+          try {
+            localStorage.setItem("novaWhatsAppPosition", JSON.stringify({
+              left: button.getBoundingClientRect().left,
+              top: button.getBoundingClientRect().top
+            }));
+          } catch (error) { /* Dragging still works without saved position. */ }
+        }
+      }
+      button.addEventListener("pointerup", finishDrag);
+      button.addEventListener("pointercancel", finishDrag);
+      button.addEventListener("click", function (event) {
+        if (suppressClick) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressClick = false;
+        }
+      }, true);
+
+      window.addEventListener("resize", function () {
+        if (!button.style.left || !button.style.top) return;
+        const rect = button.getBoundingClientRect();
+        button.style.left = clamp(rect.left, 8, window.innerWidth - button.offsetWidth - 8) + "px";
+        button.style.top = clamp(rect.top, 8, window.innerHeight - button.offsetHeight - 8) + "px";
+      });
+    })();
+  </script>
 
 </body>
 </html>
