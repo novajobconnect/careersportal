@@ -128,6 +128,12 @@
     }
 
     @media (max-width: 420px) { header img { max-width: 145px; height: 2.75rem; } }
+    :where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--nova-lime); outline-offset: 3px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
 
   </style>
 </head>
@@ -182,13 +188,13 @@
           <span class="bg-emerald-500/30 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-400/30">Independent Student Resource</span>
           <h1 class="text-2xl sm:text-3xl md:text-5xl font-extrabold mt-3 mb-4">South African University Applications & Student Resources</h1>
           <p class="text-emerald-100 max-w-xl text-xs sm:text-sm md:text-base mb-6">
-            Your ultimate South African tertiary hub. Access direct application portals for all 26 public universities & TVET colleges and calculate your APS score.
+            Find official application links for South African universities and TVET colleges, explore student opportunities and calculate an estimated APS score.
           </p>
         </div>
 
         <div class="w-full md:w-auto bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center">
-          <div class="text-4xl font-black mb-1">26+</div>
-          <div class="text-xs text-emerald-200 uppercase tracking-wider font-semibold">SA Public Universities & Colleges</div>
+          <div class="text-4xl font-black mb-1">26</div>
+          <div class="text-xs text-emerald-200 uppercase tracking-wider font-semibold">Public Universities in South Africa</div>
         </div>
       </div>
 
@@ -312,9 +318,9 @@
         </button>
         <button type="button" onclick="switchView('learnerships')" class="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-6 shadow-sm card-hover">
           <span class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-user-graduate"></i></span>
-          <h3 class="font-extrabold text-lg text-slate-900 mb-2">International Scholarships</h3>
-          <p class="text-sm text-slate-600 mb-4">Study opportunities abroad for eligible South African students.</p>
-          <span class="text-sm font-bold text-emerald-700">Browse international scholarships <i class="fa-solid fa-arrow-right ml-1"></i></span>
+          <h3 class="font-extrabold text-lg text-slate-900 mb-2">Learnerships</h3>
+          <p class="text-sm text-slate-600 mb-4">Find official youth opportunity platforms and learnership information.</p>
+          <span class="text-sm font-bold text-emerald-700">Browse learnership resources <i class="fa-solid fa-arrow-right ml-1"></i></span>
         </button>
         <button type="button" onclick="switchView('bursaries')" class="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-6 shadow-sm card-hover">
           <span class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-hand-holding-dollar"></i></span>
@@ -339,12 +345,12 @@
     <div id="view-learnerships" class="hidden space-y-6">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
         <button onclick="switchView('opportunities')" class="text-sm font-semibold text-emerald-700 mb-4"><i class="fa-solid fa-arrow-left mr-2"></i>All opportunities</button>
-        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl"><i class="fa-solid fa-user-graduate"></i></span><div><h2 class="text-2xl font-extrabold text-slate-900">International Scholarships</h2><p class="text-sm text-slate-500">Scholarships for South Africans to study abroad</p></div></div>
+        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl"><i class="fa-solid fa-user-graduate"></i></span><div><h2 class="text-2xl font-extrabold text-slate-900">Learnerships</h2><p class="text-sm text-slate-500">Official youth opportunity and learnership resources</p></div></div>
       </div>
       <div class="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-600 to-teal-700 p-8 sm:p-10 text-center text-white shadow-sm">
         <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/15 text-2xl"><i class="fa-solid fa-globe"></i></div>
-        <h3 class="text-xl sm:text-2xl font-extrabold mb-2">International Scholarships and Internships Are Coming</h3>
-        <p class="text-sm sm:text-base text-emerald-50">We are preparing this section. Please check back soon for updates.</p>
+        <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Find Learnership Opportunities</h3>
+        <p class="text-sm sm:text-base text-emerald-50">Use these official youth opportunity platforms to look for learnerships and skills programmes. Availability and closing dates are set by each provider.</p>
       </div>
 
     </div>
@@ -800,13 +806,6 @@
           url: "https://www.dffe.gov.za/internships"
         },
         {
-          title: "NYDA Opportunities Corner",
-          provider: "National Youth Development Agency (NYDA)",
-          location: "South Africa",
-          description: "Official youth opportunities hub featuring internship and graduate programme notices from public and private organisations, including SA Youth, government departments and employers. Open each original advert to confirm requirements and closing dates.",
-          url: "https://www.nyda.gov.za/Opportunities.html"
-        },
-        {
           title: "Department of Employment and Labour — Graduate Internships",
           provider: "Department of Employment and Labour",
           location: "National and provincial placements",
@@ -842,8 +841,45 @@
           url: "https://www.capetown.gov.za/work-and-business/jobs-and-skills-development/youth-careers/graduate-internships-apprenticeships-and-learnerships/"
         }
       ],
-      learnerships: [],
-      bursaries: []
+      learnerships: [
+        {
+          title: "SA Youth — Learnerships and Skills Opportunities",
+          provider: "SA Youth",
+          location: "Opportunities across South Africa",
+          description: "Search the SA Youth network for learnerships, skills programmes and other youth opportunities. Create or update your profile, then read the original advert for eligibility, documents and closing dates.",
+          url: "https://www.sayouth.mobi/Home/Index/EN"
+        },
+        {
+          title: "NYDA — Youth Opportunities",
+          provider: "National Youth Development Agency",
+          location: "South Africa",
+          description: "Check the NYDA opportunities hub for youth development, skills and work-readiness opportunities. Each programme has its own requirements and application process.",
+          url: "https://www.nyda.gov.za/Opportunities.html"
+        }
+      ],
+      bursaries: [
+        {
+          title: "NSFAS — Student Financial Aid",
+          provider: "National Student Financial Aid Scheme",
+          location: "Eligible students at supported public institutions",
+          description: "Use the official NSFAS website to check the current application cycle, eligibility rules, required documents and application status. Do not rely on old dates or unofficial messages.",
+          url: "https://www.nsfas.org.za/"
+        },
+        {
+          title: "Funza Lushaka — Teaching Bursary",
+          provider: "Department of Basic Education",
+          location: "Eligible teaching students in South Africa",
+          description: "Read the official Funza Lushaka information for current application dates, priority teaching subjects, eligibility and bursary conditions. Requirements can differ for first-time and returning applicants.",
+          url: "https://www.funzalushaka.doe.gov.za/"
+        },
+        {
+          title: "Fundi — Study Finance",
+          provider: "Fundi",
+          location: "South Africa",
+          description: "Review the provider's current study-finance options, costs, eligibility and repayment terms before deciding whether a product is suitable. Finance is not the same as a bursary or grant.",
+          url: "https://www.fundi.co.za/"
+        }
+      ]
     };
     function filterOpportunitySpace(type) {
       const input = document.getElementById(type + "Search");
@@ -854,7 +890,7 @@
         [item.title, item.provider, item.location, item.description].join(" ").toLowerCase().includes(term)
       );
       results.innerHTML = matches.length
-        ? matches.map(item => '<article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm"><h3 class="font-bold text-slate-900">' + item.title + '</h3><p class="text-sm text-emerald-700 font-semibold mt-1">' + item.provider + '</p><p class="text-xs text-slate-500 mt-1">' + item.location + '</p><p class="text-sm text-slate-600 mt-3">' + item.description + '</p>' + (item.url ? '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 mt-4">Apply Now (Direct Portal) <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>' : '') + '</article>').join("")
+        ? matches.map(item => '<article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm"><h3 class="font-bold text-slate-900">' + item.title + '</h3><p class="text-sm text-emerald-700 font-semibold mt-1">' + item.provider + '</p><p class="text-xs text-slate-500 mt-1">' + item.location + '</p><p class="text-sm text-slate-600 mt-3">' + item.description + '</p>' + (item.url ? '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 mt-4">Open Official Resource <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>' : '') + '</article>').join("")
         : '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-8 sm:p-10 text-center"><div class="mx-auto w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-folder-open"></i></div><h3 class="font-bold text-slate-800 mb-2">' + (term ? 'No matching opportunities found' : 'New opportunities coming soon') + '</h3><p class="text-sm text-slate-500 max-w-lg mx-auto">' + (term ? 'Try a different search term.' : 'This space is ready for verified ' + type + ' listings. Check back for new opportunities. We only want to publish accurate details and official application links.') + '</p></div>';
     }
 
@@ -992,11 +1028,15 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
+      try { localStorage.setItem('novaWelcomeSeen', '1'); } catch (error) { /* Storage may be unavailable; the site remains usable. */ }
     }
 
     function showWelcomeModal() {
       const modal = document.getElementById('welcomeModal');
       if (!modal) return;
+      let alreadySeen = false;
+      try { alreadySeen = localStorage.getItem('novaWelcomeSeen') === '1'; } catch (error) { /* Show welcome if storage is unavailable. */ }
+      if (alreadySeen) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
