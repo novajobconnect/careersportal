@@ -991,20 +991,57 @@
     }
 
     let internalViewHistory = [];
+    let handlingBrowserBack = false;
 
-    function switchView(viewName) {
+    function displayView(viewName) {
       const target = document.getElementById(`view-${viewName}`);
       if (!target) return;
-      const currentView = document.querySelector('main > [id^="view-"]:not(.hidden)');
-      const currentName = currentView ? currentView.id.replace('view-', '') : null;
-      if (currentName && currentName !== viewName) {
-        internalViewHistory.push(currentName);
-      }
       document.querySelectorAll('main > [id^="view-"]').forEach(view => view.classList.add('hidden'));
       target.classList.remove('hidden');
       if (viewName === "internships" || viewName === "learnerships" || viewName === "bursaries") filterOpportunitySpace(viewName);
       if (viewName === "prospectuses") renderProspectuses();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchView(viewName) {
+      const target = document.getElementById(`view-${viewName}`);
+      if (!target) return;
+      const currentView = document.querySelector('main > [id^="view-"]:not(.hidden)');
+      const currentName = currentView ? currentView.id.replace('view-', '') : 'home';
+      if (currentName === viewName) return;
+      internalViewHistory.push(currentName);
+      if (!handlingBrowserBack) {
+        try { history.pushState({ novaJobConnect: true, view: viewName }, '', location.pathname + location.search); } catch (error) { /* In-app navigation still works without History API. */ }
+      }
+      displayView(viewName);
+    }
+
+    function setupPhoneBackNavigation() {
+      // A same-page guard keeps the first Back press on the homepage inside the site.
+      try {
+        history.replaceState({ novaJobConnect: true, view: 'home', guard: true }, '', location.pathname + location.search);
+        history.pushState({ novaJobConnect: true, view: 'home', guard: false }, '', location.pathname + location.search);
+      } catch (error) { /* Fall back to the in-page Back button if History API is unavailable. */ }
+
+      window.addEventListener('popstate', function (event) {
+        const state = event.state;
+        if (state && state.novaJobConnect && state.guard) {
+          internalViewHistory = [];
+          displayView('home');
+          // Re-arm the guard so Back on the homepage does not exit the website.
+          try { history.pushState({ novaJobConnect: true, view: 'home', guard: false }, '', location.pathname + location.search); } catch (error) {}
+          return;
+        }
+        if (state && state.novaJobConnect && state.view) {
+          handlingBrowserBack = true;
+          internalViewHistory.pop();
+          displayView(state.view);
+          handlingBrowserBack = false;
+        } else {
+          displayView('home');
+          internalViewHistory = [];
+        }
+      });
     }
 
     let studentSearchQuery = "";
@@ -1101,21 +1138,13 @@
     }
 
     function goToPreviousPage() {
-      const previousView = internalViewHistory.pop();
-      if (previousView) {
-        document.querySelectorAll('main > [id^="view-"]').forEach(view => view.classList.add('hidden'));
-        const target = document.getElementById(`view-${previousView}`);
-        if (target) target.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (internalViewHistory.length) {
+        try { history.back(); return; } catch (error) { /* Use the in-app fallback below. */ }
+        const previousView = internalViewHistory.pop();
+        displayView(previousView);
         return;
       }
-      // At the first site view, stay on this website instead of leaving it.
-      const home = document.getElementById('view-home');
-      if (home && home.classList.contains('hidden')) {
-        document.querySelectorAll('main > [id^="view-"]').forEach(view => view.classList.add('hidden'));
-        home.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      displayView('home');
     }
 
     function closeWelcomeModal() {
@@ -1211,6 +1240,7 @@
     }
 
     window.onload = function() {
+      setupPhoneBackNavigation();
       renderStudents();
       const universitySelect = document.getElementById("courseUniversity");
       if (universitySelect) {
