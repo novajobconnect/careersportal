@@ -151,6 +151,7 @@
         <button onclick="switchView('home')" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 px-2 sm:px-3 py-2">Home</button>
         <button onclick="switchView('portals')" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 px-2 sm:px-3 py-2">Applications</button>
         <button onclick="switchView('prospectuses')" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 px-2 sm:px-3 py-2">Prospectuses</button>
+        <button onclick="switchView('accommodation')" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 px-2 sm:px-3 py-2">Accommodation</button>
         <button onclick="openApsModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow transition-all flex items-center gap-1.5">
           <i class="fa-solid fa-calculator"></i>
           <span class="hidden xs:inline">APS Calc</span>
@@ -261,6 +262,19 @@
               Explore Opportunities <i class="fa-solid fa-arrow-right"></i>
             </div>
           </div>
+
+          <div onclick="switchView('accommodation')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-emerald-600 card-hover cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 bg-green-100 text-green-800 rounded-xl flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-house-user"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">4. Student Accommodation</h3>
+              <p class="text-sm text-slate-600 mb-6">Find out how to connect with student residences and accommodation providers across South Africa.</p>
+            </div>
+            <div class="text-green-700 font-bold text-sm flex items-center gap-2">
+              Explore Accommodation <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -288,6 +302,60 @@
         </div>
       </section>
     </div>
+
+    <!-- STUDENT ACCOMMODATION -->
+    <section id="view-accommodation" class="hidden space-y-6" aria-labelledby="accommodation-title">
+      <div class="rounded-3xl p-6 sm:p-9 text-white shadow-xl" style="background:linear-gradient(135deg,#003b1d 0%,#006b2e 58%,#42b900 100%)">
+        <p class="text-xs font-bold uppercase tracking-wider text-green-100 mb-2">Nova Job Connect accommodation network</p>
+        <h2 id="accommodation-title" class="text-2xl sm:text-3xl font-extrabold mb-3">Student Accommodation & Residences</h2>
+        <p class="max-w-3xl text-sm sm:text-base text-green-50">Connect with student accommodation providers across South Africa. Students can enquire for free. Providers pay a R300 referral fee only when a student secures a room through Nova Job Connect and the placement is confirmed.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-11 w-11 rounded-xl bg-green-100 text-green-800 flex items-center justify-center text-xl"><i class="fa-solid fa-user-graduate"></i></span>
+            <h3 class="text-lg font-extrabold text-slate-900">For students — free access</h3>
+          </div>
+          <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+            <li>Enquire about accommodation without paying Nova Job Connect a search or referral fee.</li>
+            <li>Ask providers directly about availability, rent, deposits, lease terms, safety and transport.</li>
+            <li>Visit the property or arrange a trusted viewing before paying any accommodation deposit.</li>
+          </ul>
+          <a href="https://wa.me/27739719189?text=Hello%20Nova%20Job%20Connect%2C%20I%20am%20a%20student%20looking%20for%20accommodation.%20Please%20tell%20me%20how%20to%20find%20registered%20providers." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800">Ask about accommodation <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-11 w-11 rounded-xl bg-green-100 text-green-800 flex items-center justify-center text-xl"><i class="fa-solid fa-building"></i></span>
+            <h3 class="text-lg font-extrabold text-slate-900">For accommodation providers</h3>
+          </div>
+          <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+            <li>Submit your residence details for review and listing approval.</li>
+            <li>There is no charge just to submit a listing.</li>
+            <li>Pay Nova Job Connect R300 only for each confirmed student placement referred through the platform.</li>
+          </ul>
+          <a href="https://wa.me/27739719189?text=Hello%20Nova%20Job%20Connect%2C%20I%20am%20an%20accommodation%20provider%20and%20would%20like%20to%20register%20my%20residence.%20Please%20send%20me%20the%20listing%20requirements." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800">Register a residence <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+      </div>
+
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-2">How the R300 placement fee works</h3>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-600">
+          <li>A student contacts a provider through a Nova Job Connect referral.</li>
+          <li>The student accepts a room and the provider confirms that the placement is successful.</li>
+          <li>Nova Job Connect issues the provider an invoice with a unique payment reference and EFT banking details.</li>
+          <li>The provider pays R300 by EFT and submits proof of payment using the contact details on the invoice.</li>
+          <li>Nova Job Connect checks the funds in its bank account and records the fee as paid.</li>
+        </ol>
+        <p class="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-900"><strong>Important:</strong> Never pay an accommodation deposit based only on a website listing or message. Verify the provider, inspect the property where possible, read the lease and confirm all costs directly with the provider. Nova Job Connect's R300 referral fee is payable by the provider, not the student.</p>
+      </article>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <h3 class="font-bold text-slate-900 mb-2">Listings are being onboarded</h3>
+        <p class="text-sm text-slate-600">We are inviting accommodation providers to register. No residence is advertised as verified or available until its details have been reviewed and approved. Contact us to ask about current registered listings.</p>
+      </div>
+    </section>
 
     <!-- PROSPECTUS LIBRARY -->
     <div id="view-prospectuses" class="hidden space-y-6">
